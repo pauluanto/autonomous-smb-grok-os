@@ -1,0 +1,15 @@
+{
+  "name": "@grok-os/governance-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-agent governance guardrails: prepare != send, direct owner approval gates, handoff limits, and read/write capability isolation",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

@@ -1,3 +1,5 @@
+[![CI](https://github.com/pauluanto/autonomous-smb-grok-os/actions/workflows/ci.yml/badge.svg)](https://github.com/pauluanto/autonomous-smb-grok-os/actions/workflows/ci.yml)
+
 # Autonomous SMB Grok OS
 
 **A reusable blueprint for running a small or mid-sized business with a team of specialized AI agents.**
@@ -8,7 +10,24 @@ It is designed for a founder who wants agents to do most of the preparation and 
 
 **Live showcase:** [https://builder-os-0c52.apps.grok.bot](https://builder-os-0c52.apps.grok.bot)
 
-> This repository contains documentation and templates only. It includes no company data, credentials, or private application code.
+> This repository combines the operating blueprint with two executable, strict TypeScript reference packages (`@grok-os/governance-guard` and `@grok-os/paper-journal-analyzer`). It includes no company data, credentials, or private application code — all fixtures are 100% synthetic.
+
+## Executable TypeScript packages
+
+| Package | Path | What it provides |
+|---|---|---|
+| `@grok-os/governance-guard` | [packages/governance-guard](packages/governance-guard) | Multi-agent guardrail engine enforcing `prepare != send`, direct written owner approval on sensitive actions (`send`, `payment`, `deploy`, `destructive`), max-3 handoff limit with loop detection, and `read`/`write` capability isolation |
+| `@grok-os/paper-journal-analyzer` | [packages/paper-journal-analyzer](packages/paper-journal-analyzer) | Tolerant JSONL paper-journal analyzer on synthetic data (`SIM-FUT`) with multi-horizon MFE/MAE (`30s`, `2m`, `5m`, `15m`), commission and adverse-slippage realism, deterministic `lossTags`, and per-slot summary metrics |
+
+## Quickstart
+
+Requires **Node.js 22+** and **pnpm 10+**.
+
+```bash
+pnpm install
+pnpm typecheck
+pnpm test
+```
 
 ## Read in 60 seconds
 

@@ -1,0 +1,15 @@
+{
+  "name": "@grok-os/paper-journal-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tolerant JSONL paper-trading journal analyzer with multi-horizon MFE/MAE (30s, 2m, 5m, 15m), fill realism, deterministic loss tags, and slot breakdown",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}
