@@ -8,7 +8,7 @@ This blueprint condenses the operating model behind a live organization of **11 
 
 It is designed for a founder who wants agents to do most of the preparation and coordination, while keeping a single conversation and a clear approval boundary.
 
-**Live showcase:** [https://builder-os-0c52.apps.grok.bot](https://builder-os-0c52.apps.grok.bot)
+**Live showcase:** [https://builder-os-0c52.apps.grok.bot](https://builder-os-0c52.apps.grok.bot) · [4-page dossier (PDF)](https://builder-os-0c52.apps.grok.bot/PA-Morelli-Grok-for-Builders-Dossier.pdf)
 
 > This repository combines the operating blueprint with two executable, strict TypeScript reference packages (`@grok-os/governance-guard` and `@grok-os/paper-journal-analyzer`). It includes no company data, credentials, or private application code — all fixtures are 100% synthetic.
 
@@ -37,6 +37,67 @@ pnpm test
 | [architecture/agent-roster.example.yaml](architecture/agent-roster.example.yaml) | The 11 roles, their responsibilities, and their boundaries |
 | [engineering/t3-code-workflow.md](engineering/t3-code-workflow.md) | How code moves from a brief to a reviewed release |
 | [LICENSE](LICENSE) | MIT license |
+
+## Mega-Hub v2 — 30 December 2026
+
+**Status: Sprint 1 active as of 30 December 2026.** Mega-Hub v2 is the upgraded data and signal core across the existing group's entities. This repository describes that architecture; it does not contain the private application code or its data.
+
+```mermaid
+flowchart TB
+    Hub[("Layer 1 — Mega-Hub v2<br/>Source of truth and deterministic math")]
+    Bot["Layer 2 — Grok Bot<br/>Multi-agent coordination<br/>Role-scoped MCP signals"]
+    OS["Morelli OS<br/>4-view CEO cockpit"]
+    Terrain["Morelli Terrain<br/>1 screen, 3 gestures, offline"]
+    Associate["Associate view<br/>Strictly isolated by RLS"]
+    Hub --> Bot
+    Bot --> OS
+    Bot --> Terrain
+    Bot --> Associate
+    Founder["Owner<br/>Versioned written GO"] <--> Bot
+```
+
+| Layer | Responsibility |
+|---|---|
+| **1. Mega-Hub v2** | Stores canonical data, enforces entity isolation, and computes deterministic results |
+| **2. Grok Bot** | Coordinates specialized agents; each agent reads only the MCP signals allowed for its role |
+| **3. Thin, replaceable facades** | **Morelli OS**, a four-view CEO cockpit; **Morelli Terrain**, a one-screen, three-gesture offline field app; and an **Associate view** strictly isolated by row-level security |
+
+### Data and signal core
+
+| Component | Role |
+|---|---|
+| **PostgreSQL + FORCE RLS** | Deny-by-default isolation between entities, with a separate personal vault |
+| **pgvector** | Semantic document memory for contracts, leases, and PDFs |
+| **Procrastinate** | Python real-time job queue backed by PostgreSQL |
+| **108 business tools** | Mapped across four ingestion levels: **A** APIs, **B** email and PDFs, **C** CSV files, **D** contract registry |
+| **Zero fake zero** | Four freshness states — **Fresh**, **Stale**, **Unknown**, and **Confirmed Zero** — with circuit breakers that stop bad reads |
+| **21 deterministic signals** | Measure financial impact using canonical data |
+| **Human-in-the-loop governance** | Consequential actions require a versioned written **GO** from the owner |
+
+### Mega-Hub roadmap — V1 to V6
+
+The following roadmap is **planned**. It covers only the owner's existing group and its existing entities; it creates no new companies. Dates are targets.
+
+| Version | Target | Scope |
+|---|---|---|
+| **V1** | 15 March 2027 — Sprint 2 | PostgreSQL + FORCE RLS with **5 sealed vaults**; four vital data flows (**Pennylane**, **Thaïs**, **Gmail**, **Drive**); four-state "zero fake zero" contract; encrypted backup; **Morelli Terrain** offline v1 |
+| **V2** | Spring 2027 | Live bank data (**Qonto** and professional accounts); contracts and tacit renewals with **pgvector**; capital-expenditure tracking for the **Marengo** renovation; insurance claims and compliance for public-access buildings and accessibility (**ERP/PMR**); **Morelli OS** four views, a 12-month cash simulator, and the RLS-isolated Associate view |
+| **V3** | Summer 2027 | Wi-Fi and TV monitoring (**UniFi**); live websites and conversion statistics; group food and beverage purchasing; payroll-to-revenue ratio; multi-site VIP CRM; in-house Revenue Management in shadow comparison mode |
+| **V4** | Autumn 2027–2028 | Active Editor mode with versioned one-click **GO**: bounded minimum/maximum pricing in **Thaïs**, **Pennylane** pre-reconciliation, a 10-second cancellation window in **App Mails**, and website and Wi-Fi actions |
+| **V5** | 2028+ | Bounded Autopilot for low-risk rules approved by the owner: strict minimum/maximum pricing bands, automatic closure of online travel agency (OTA) inventory, routine accounting categorization, self-healing Wi-Fi and TV, and predictive food and beverage and staffing |
+| **V6** | Horizon | Full real-time financial and asset twin across existing entities: **90%** of work prepared or executed behind the scenes, with **100%** of major decisions remaining in the owner's hands |
+
+### Per-connector autonomy switch
+
+Each connector will have its own autonomy level, separate from the others:
+
+| Mode | Behavior |
+|---|---|
+| **Mode 1 — Read-only** | The connector can read data but cannot execute changes |
+| **Mode 2 — Editor + versioned one-click GO** | The agent prepares a change; the owner approves that exact version with one click |
+| **Mode 3 — Bounded Autopilot** | Low-risk actions run only within owner-approved rules and hard caps |
+
+This model will use an **immutable audit log**. An instant **STOP** switch will return either one connector or all connectors to **Read-only**.
 
 ## Architecture
 
@@ -90,6 +151,13 @@ The Staff Engineer reports to the Tech Lead; the other specialists report to the
 If a routine finds nothing new, it stays silent.
 
 ## Engineering workflow
+
+### Two complementary build engines
+
+| Engine | Use |
+|---|---|
+| **T3 Code** | Local multi-model engineering workbench for durable codebases and Git repositories. Keep **one master thread per repository**, with subagents attached to it. |
+| **Grok Build** | Native **Grok** models, such as **Grok 4.7**, for rapid prototypes, public showcases, and read-only audits. Third-party models are not used in Grok Build. |
 
 ```mermaid
 flowchart LR
