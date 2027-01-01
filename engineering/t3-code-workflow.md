@@ -2,12 +2,23 @@
 
 A repeatable workflow for building software with AI coding agents while keeping the owner informed in plain language.
 
+## Two separate kinds of work
+
+| Tool | Used for |
+|---|---|
+| **T3 Code**, on the owner's computer | Every durable software project and code repository. Development, testing, and review of the actual application |
+| **Grok Build** | Small quick pages, mock-ups, visuals, and lightweight prototypes. Use only Grok's own models |
+
+The Chief of Staff is the single coordinator for the whole system and its websites. A prototype made in Grok Build does not become part of a live application automatically: if the idea is kept, the lasting version is built and tested in T3 Code.
+
+This is how Mega-Hub v2 was built: the agent team completed 14 stages in one master T3 Code thread, finishing on 1 January 2027. See [the results](../hub/mega-hub-v2.md).
+
 ## Roles
 
 | Role | Responsibility |
 |---|---|
 | Owner | Sets priorities and gives written approval for production |
-| Chief of Staff | Brings the business need and returns a decision-ready summary |
+| Chief of Staff | The single coordinator: turns the business need into a brief, follows progress, and returns a decision-ready summary |
 | Tech Lead | Prioritizes, writes briefs, and reviews changes |
 | Staff Engineer and coding agents | Implement and test inside T3 Code |
 
@@ -23,9 +34,9 @@ Limit the team to **two major engineering workstreams** in parallel.
 ## 2. Repository and isolation rules
 
 - Every serious project lives in a **private Git repository** synchronized with its local folder. No isolated project folders outside Git.
-- Separate preview and feature branches from `main`.
-- Use an **isolated Git worktree** for each independent change.
-- Never run two coding agents in the same working tree. On smaller repositories, allow only one coding agent at a time.
+- Keep preview versions and work in progress separate from the main version of the code.
+- Give each independent change its own working copy of the project.
+- Never run two coding agents in the same working copy. On smaller repositories, allow only one coding agent at a time.
 - Exclude `data/`, `.env*`, and credentials through `.gitignore`, and scan the diff before committing.
 - If production differs from Git, reconcile production into Git before preparing another deployment.
 
@@ -37,7 +48,7 @@ git worktree add ../project-change -b feature/short-description origin/main
 cd ../project-change
 ```
 
-Base the branch on the actual current version of the project. If the repository's default branch is not the version in use, follow the verified branch documented in `AGENTS.md`.
+These commands create that separate working copy. Base it on the actual current version of the project. If the repository's default branch is not the version in use, follow the verified branch documented in `AGENTS.md`.
 
 ## 3. Classify the change before reviewing it
 
@@ -45,8 +56,8 @@ Inspect the full diff. Classify by the files and behavior actually changed, not 
 
 | Lane | Use when | Required checks |
 |---|---|---|
-| **Fast lane — UI only** | Purely visual or usability changes that do not affect core logic, risk, orders or execution, persistence, permissions, or security | Typecheck, build, automated tests, visual check, and one review |
-| **Critical lane — double audit** | Changes to the core engine, risk controls, execution, persistence, access control, or security | Typecheck, build, automated tests, first review, and an independent second audit by another model or reviewer |
+| **Fast lane — visual changes only** | Purely visual or usability changes that do not affect core logic, risk, transactions, saved data, permissions, or security | Code checks, automated tests, visual check, and one review |
+| **Critical lane — double audit** | Changes to calculations, risk controls, actions carried out by the system, saved data, access rights, or security | Code checks, automated tests, first review, and an independent second audit by another model or reviewer |
 
 If there is any doubt, or if a UI change also touches a critical area, use the critical lane.
 
@@ -79,11 +90,11 @@ git diff --check
 
 1. The Tech Lead summarizes the change, the files affected, the test results, and the review lane.
 2. Check that the candidate is consistent with the version currently running.
-3. Choose a release window that does not interrupt active work. Preserve persisted state across restarts.
+3. Choose a release window that does not interrupt active work. Make sure saved information survives the restart.
 4. Wait for the owner's written approval.
 5. Merge and deploy the approved version, then verify the running service.
 6. Keep the previous version available for rollback.
-7. Update `AGENTS.md` or the project notes, and clean up only the worktree created for that change.
+7. Update `AGENTS.md` or the project notes, and clean up only the working copy created for that change.
 
 ## 6. Brief template
 
@@ -100,7 +111,7 @@ git diff --check
 ## Starting point
 - Repository: <repository>
 - Starting version: <verified current version>
-- Work in an isolated worktree attached to the master thread.
+- Work in a separate working copy attached to the master thread.
 
 ## Acceptance criteria
 - [ ] ...

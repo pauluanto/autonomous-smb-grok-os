@@ -9,6 +9,7 @@ organization:
   owner: "<OWNER>"
   shared_rules: "../governance/red-lines.example.md"
   single_point_of_contact: "chief_of_staff"
+  single_orchestrator: "chief_of_staff"
   handoff_directory: "handoffs/"
   max_handoffs_per_task: 3
   max_parallel_major_engineering_workstreams: 2
@@ -22,7 +23,7 @@ defaults:
 agents:
   - id: chief_of_staff
     role: "Chief of Staff"
-    mission: "Single point of contact for the owner. Assign, track, verify, and summarize."
+    mission: "Single point of contact for the owner and sole coordinator of all agents, the central Hub, and the websites. Assign, track, verify, and summarize."
     responsibilities:
       - "Route each task to exactly one specialist."
       - "Prepare morning and evening briefings."
@@ -111,6 +112,7 @@ agents:
     reads: ["Git repositories", "T3 Code", "project notes"]
     never:
       - "Merge or deploy to production without owner approval."
+      - "Coordinate other agents or websites independently of the Chief of Staff."
       - "Start a third major workstream without owner approval."
     reports_to: chief_of_staff
 
@@ -118,7 +120,7 @@ agents:
     role: "Staff Engineer"
     mission: "Design, build, test, and deliver prioritized software."
     responsibilities:
-      - "Work in isolated Git worktrees on separate branches."
+      - "Build durable software in T3 Code, in a separate working copy of the project."
       - "Run type checks, builds, and automated tests."
       - "Verify data migrations and security-sensitive behavior."
     reads: ["Git repositories", "preview environments"]
